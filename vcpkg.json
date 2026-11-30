@@ -9,6 +9,7 @@
     "boost-date-time",
     "boost-log",
     "boost-program-options",
-    "boost-property-tree"
+    "boost-property-tree",
+    "boost-test"
   ]
 }

@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2023-2025 Arkadiusz Bokowy and contributors
 // SPDX-License-Identifier: MIT
 
+#include <csignal>
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
@@ -248,6 +249,13 @@ auto main(int argc, char * argv[]) -> int {
 #endif
 
 	asio::io_context ioc;
+
+	asio::signal_set signals(ioc, SIGINT, SIGTERM);
+	signals.async_wait([&ioc](const auto & ec, int) {
+		if (!ec)
+			ioc.stop();
+	});
+
 	wg::tunnel::tcp2udp tcp2udp(ioc, ep_src_tcp, ep_dst_udp);
 	wg::tunnel::udp2tcp udp2tcp(ioc, ep_src_udp, *udp2tcp_dest_provider);
 

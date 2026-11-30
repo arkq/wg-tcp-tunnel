@@ -63,7 +63,7 @@ using headers = std::vector<header>;
 static inline auto split_header(const std::string_view str) -> header {
 	auto pos = str.find_first_of(':');
 	if (pos == std::string::npos)
-		throw std::runtime_error("Unable to split HTTP header");
+		throw std::invalid_argument("Unable to split HTTP header");
 	// Trim any leading spaces from the value
 	auto pos2 = str.substr(pos + 1).find_first_not_of(' ');
 	return { std::string(str.substr(0, pos)), std::string(str.substr(pos + 1 + pos2)) };
@@ -75,7 +75,7 @@ static inline auto split_host_port(const std::string_view str)
     -> std::pair<std::string, uint16_t> {
 	auto pos = str.find_last_of(':');
 	if (pos == std::string::npos)
-		throw std::runtime_error("Unable to split host and port");
+		throw std::invalid_argument("Unable to split host and port");
 	return { std::string(str.substr(0, pos)), std::stoi(std::string(str.substr(pos + 1))) };
 }
 

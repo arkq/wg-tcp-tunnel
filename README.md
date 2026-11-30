@@ -1,11 +1,12 @@
 <!--
-SPDX-FileCopyrightText: 2023-2025 Arkadiusz Bokowy and contributors
+SPDX-FileCopyrightText: 2023-2026 Arkadiusz Bokowy and contributors
 SPDX-License-Identifier: MIT
 -->
 
 # WireGuard TCP tunneling
 
 [![REUSE status](https://api.reuse.software/badge/github.com/arkq/wg-tcp-tunnel)](https://api.reuse.software/info/github.com/arkq/wg-tcp-tunnel)
+[![Code Coverage](https://codecov.io/gh/arkq/wg-tcp-tunnel/branch/master/graph/badge.svg)](https://app.codecov.io/gh/arkq/wg-tcp-tunnel)
 
 ## About
 

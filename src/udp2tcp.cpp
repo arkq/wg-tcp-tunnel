@@ -37,6 +37,7 @@ auto udp2tcp::run(utils::transport transport) -> void {
 	m_ws.binary(true);
 #endif
 	do_send();
+	LOG(debug) << "run: ready to accept connections";
 }
 
 auto udp2tcp::to_string(bool verbose) -> std::string {

@@ -29,6 +29,7 @@ auto tcp2udp::run(utils::transport transport) -> void {
 	          << utils::to_string(m_ep_udp_dest);
 	m_transport = transport;
 	do_accept();
+	LOG(debug) << "run: ready to accept connections";
 }
 
 auto tcp2udp::do_accept() -> void {

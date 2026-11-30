@@ -1,5 +1,5 @@
 # wg-tcp-tunnel - build-and-test.yaml
-# SPDX-FileCopyrightText: 2023-2025 Arkadiusz Bokowy and contributors
+# SPDX-FileCopyrightText: 2023-2026 Arkadiusz Bokowy and contributors
 # SPDX-License-Identifier: MIT
 
 name: Build and Test
@@ -26,26 +26,19 @@ jobs:
       fail-fast: false
     runs-on: ${{ matrix.os }}
     steps:
+    - uses: actions/checkout@v7
     - name: Install Dependencies (Ubuntu)
       if: runner.os == 'Linux'
-      run: >
-        sudo apt install --no-install-recommends --yes
-        libboost-dev
-        libboost-log-dev
-        libboost-program-options-dev
-        libssl-dev
+      uses: gerlero/apt-install@v1
+      with:
+        packages: >
+          libboost-dev
+          libboost-log-dev
+          libboost-program-options-dev
+          libssl-dev
     - name: Install Dependencies (Windows)
       if: runner.os == 'Windows'
-      run: >
-        vcpkg install
-        boost-asio
-        boost-beast
-        boost-crc
-        boost-date-time
-        boost-log
-        boost-program-options
-        boost-property-tree
-    - uses: actions/checkout@v7
+      run: vcpkg install
     - name: Configure Project (Ubuntu)
       if: runner.os == 'Linux'
       env:
@@ -54,6 +47,7 @@ jobs:
         cmake -S ${{ github.workspace }} -B build
         -DCMAKE_BUILD_TYPE=${{ matrix.build-type }}
         ${{ matrix.features }}
+        -DBUILD_TESTING=ON
     - name: Configure Project (Windows)
       if: runner.os == 'Windows'
       run: >
@@ -61,5 +55,8 @@ jobs:
         -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
         -DCMAKE_BUILD_TYPE=${{ matrix.build-type }}
         ${{ matrix.features }}
+        -DBUILD_TESTING=ON
     - name: Build Project
       run: cmake --build build --config ${{ matrix.build-type }}
+    - name: Tests
+      run: ctest --test-dir build -C ${{ matrix.build-type }} --output-on-failure

@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Arkadiusz Bokowy and contributors
+# SPDX-License-Identifier: MIT
+
+target-version = "py311"

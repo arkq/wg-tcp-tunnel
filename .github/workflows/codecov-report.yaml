@@ -1,0 +1,51 @@
+# wg-tcp-tunnel - codecov-report.yaml
+# SPDX-FileCopyrightText: 2026 Arkadiusz Bokowy and contributors
+# SPDX-License-Identifier: MIT
+
+name: Code Coverage
+
+on:
+  push:
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  coverage:
+    if: github.repository_owner == 'arkq'
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.11'
+    - uses: gerlero/apt-install@v1
+      with:
+        packages: >
+          lcov
+          libboost-dev
+          libboost-log-dev
+          libboost-program-options-dev
+          libssl-dev
+    - name: Configure CMake
+      run: |
+        cmake -S . -B build \
+          -DCMAKE_BUILD_TYPE=Debug \
+          -DBUILD_TESTING=ON \
+          -DENABLE_COVERAGE=ON \
+          -DENABLE_NGROK=ON \
+          -DENABLE_RUNIT=ON \
+          -DENABLE_SYSTEMD=ON \
+          -DENABLE_WEBSOCKET=ON
+    - name: Build
+      run: cmake --build build --parallel
+    - name: Run Tests
+      working-directory: ${{ github.workspace }}/build
+      run: ctest --output-on-failure
+    - name: Generate Coverage Report
+      working-directory: ${{ github.workspace }}/build
+      run: make coverage
+    - name: Upload Coverage to Codecov
+      uses: codecov/codecov-action@v7
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
+        files: build/lcov.info

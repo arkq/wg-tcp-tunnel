@@ -1,5 +1,5 @@
 # wg-tcp-tunnel - code-scanning.yaml
-# SPDX-FileCopyrightText: 2023-2025 Arkadiusz Bokowy and contributors
+# SPDX-FileCopyrightText: 2023-2026 Arkadiusz Bokowy and contributors
 # SPDX-License-Identifier: MIT
 
 name: Code Scanning
@@ -32,13 +32,14 @@ jobs:
   code-ql:
     runs-on: ubuntu-latest
     steps:
-    - name: Install Dependencies
-      run: >
-        sudo apt install -y
-        libboost-dev
-        libboost-log-dev
-        libboost-program-options-dev
     - uses: actions/checkout@v7
+    - uses: gerlero/apt-install@v1
+      with:
+        packages: >
+          libboost-dev
+          libboost-log-dev
+          libboost-program-options-dev
+          libssl-dev
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4
       with:
@@ -58,14 +59,14 @@ jobs:
   cpp-linter:
     runs-on: ubuntu-latest
     steps:
-    - name: Install Dependencies (Ubuntu)
-      run: >
-        sudo apt install --no-install-recommends --yes
-        libboost-dev
-        libboost-log-dev
-        libboost-program-options-dev
-        libssl-dev
     - uses: actions/checkout@v7
+    - uses: gerlero/apt-install@v1
+      with:
+        packages: >
+          libboost-dev
+          libboost-log-dev
+          libboost-program-options-dev
+          libssl-dev
     - name: Configure Project
       run: >
         cmake -S ${{ github.workspace }}
