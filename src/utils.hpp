@@ -5,6 +5,7 @@
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <stdexcept>
@@ -27,6 +28,9 @@ enum class transport : unsigned char {
 
 namespace ip {
 namespace udp {
+
+// The tunnel header stores the payload length in 16 bits.
+constexpr std::size_t max_payload_size = 65535;
 
 struct header {
 

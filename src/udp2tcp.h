@@ -86,7 +86,7 @@ private:
 	// TCP keep-alive idle time in seconds, 0 to disable
 	int m_tcp_keep_alive_idle_time = 0;
 	// Buffers for sending and receiving data
-	std::array<char, 4096> m_buffer_send;
+	std::array<char, utils::ip::udp::max_payload_size> m_buffer_send;
 	size_t m_buffer_send_length;
 	asio::streambuf m_buffer_recv;
 #if ENABLE_WEBSOCKET

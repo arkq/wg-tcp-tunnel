@@ -170,8 +170,8 @@ auto tcp2udp::tcp::session_raw::do_recv_handler(const boost::system::error_code 
 	                              m_socket_udp_dest.local_endpoint().port(),
 	                              static_cast<uint16_t>(length));
 	const std::array<asio::const_buffer, 2> iovec{ asio::buffer(&header, sizeof(header)),
-	                                               asio::buffer(m_buffer_recv, length) };
-	m_socket.send(iovec);
+		                                           asio::buffer(m_buffer_recv, length) };
+	asio::write(m_socket, iovec);
 
 	// Handle next UDP packet
 	do_recv();

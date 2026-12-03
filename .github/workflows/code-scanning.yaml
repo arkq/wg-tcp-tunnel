@@ -91,6 +91,13 @@ jobs:
       with:
         files: ${{ github.workspace }}
 
+  python-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run Python Linter
+        uses: astral-sh/ruff-action@v3
+
   reuse:
     runs-on: ubuntu-latest
     steps:

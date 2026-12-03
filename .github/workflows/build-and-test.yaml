@@ -58,5 +58,5 @@ jobs:
         -DBUILD_TESTING=ON
     - name: Build Project
       run: cmake --build build --config ${{ matrix.build-type }}
-    - name: Tests
+    - name: Run Tests
       run: ctest --test-dir build -C ${{ matrix.build-type }} --output-on-failure

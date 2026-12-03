@@ -79,7 +79,7 @@ private:
 			auto do_recv_handler(const boost::system::error_code & ec, size_t length) -> void;
 
 			asio::streambuf m_buffer_send;
-			std::array<char, 4096> m_buffer_recv;
+			std::array<char, utils::ip::udp::max_payload_size> m_buffer_recv;
 			bool m_initialized = false;
 		};
 
@@ -105,7 +105,7 @@ private:
 			ws::stream<asio::ip::tcp::socket &> m_ws;
 			utils::http::headers & m_ws_headers;
 			beast::flat_buffer m_buffer_send;
-			std::array<char, 4096> m_buffer_recv;
+			std::array<char, utils::ip::udp::max_payload_size> m_buffer_recv;
 		};
 #endif
 	};
